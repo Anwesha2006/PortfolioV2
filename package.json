@@ -1,0 +1,29 @@
+{
+  "name": "latent",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "qa": "node qa.mjs"
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "@fontsource-variable/space-grotesk": "latest"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/node": "^22",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "eslint": "^9",
+    "eslint-config-next": "latest",
+    "playwright": "latest",
+    "axe-core": "latest",
+    "prettier": "latest"
+  }
+}
