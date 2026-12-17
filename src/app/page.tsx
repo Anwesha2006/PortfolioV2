@@ -28,7 +28,7 @@ export default function Home() {
             <a className="primary" href="#work">
               Explore my work　↓
             </a>
-            <Link href="/resume">View résumé ↗</Link>
+            <Link href="/resume">View resume ↗</Link>
           </div>
           <small>Kolkata, India · B.Tech CSE · May 2028</small>
         </div>
