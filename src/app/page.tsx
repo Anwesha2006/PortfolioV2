@@ -1,6 +1,6 @@
-﻿import Copy from "./copy";
+import Copy from "./copy";
 import Diagram from "./diagram";
-import Link from "next/link";
+import Link from "./navigation";
 import { profile, projects } from "../content";
 import { Ledger, Toolkit, Social, Email } from "./shared";
 import Signal from "./signal";
@@ -9,33 +9,25 @@ export default function Home() {
     <>
       <section className="hero grid">
         <div>
-          <small>ANWESHA BAIDYA / COMPUTER SCIENCE</small>
-          <h1>
-            <b>
-              Building intelligence<span>.</span>
-            </b>
-
-            <em>
-              Engineering trust<span>.</span>
-            </em>
-          </h1>
+          <h1>Anwesha Baidya</h1>
+          <p className="role">AI engineering &amp; LLM security</p>
           <p>
-            I build AI applications and the guardrails around them. I&apos;m a
-            Computer Science student at Narula Institute of Technology, Kolkata,
-            graduating in 2028.
+            I build conversational agents and tools to protect sensitive data in
+            AI applications. I’m a Computer Science student in Kolkata,
+            graduating in May 2028.
           </p>
           <div className="actions">
             <a className="primary" href="#work">
-              Explore my work　↓
+              Explore my work ↓
             </a>
-            <Link href="/resume">View resume ↗</Link>
+            <Social />
           </div>
-          <small>Kolkata, India · B.Tech CSE · May 2028</small>
         </div>
         <Signal />
       </section>
-      <section id="work">
+      <section id="work" tabIndex={-1}>
         <h2>Selected work</h2>
+
         {projects.map((p, i) => (
           <article key={p.slug} className="grid">
             <div>
@@ -47,7 +39,7 @@ export default function Home() {
                 <Link href={"/work/" + p.slug}>{p.title}</Link>
               </h3>
               <p>{p.summary}</p>
-              <small>{p.stack}</small>
+              <small>{p.stack.replaceAll(" / ", " · ")}</small>
               <div className="actions">
                 <Link href={"/work/" + p.slug}>Read case study →</Link>
                 {p.demo && <a href={p.demo}>Live demo ↗</a>}
@@ -57,30 +49,28 @@ export default function Home() {
           </article>
         ))}
       </section>
-      <Ledger />
-      <section id="about" className="grid">
+      <Ledger compact />
+      <section id="about" tabIndex={-1} className="grid">
         <div>
-          <h2>About</h2>
+          <h2>Education</h2>
+          <strong>Narula Institute of Technology</strong>
           <p>
-            I&apos;m Anwesha, a B.Tech Computer Science &amp; Engineering
-            student at Narula Institute of Technology in Kolkata. My projects
-            span LLM security, conversational agents and decentralized
-            applications. I&apos;m interested in building useful AI systems and
-            understanding how to make them more reliable.
+            B.Tech in Computer Science &amp; Engineering
+            <br />
+            Kolkata · Expected May 2028
           </p>
-          <strong>Expected graduation · May 2028</strong>
           <p>Coursework includes {profile.courses}.</p>
         </div>
         <div>
-          <h2>Technical toolkit</h2>
+          <h2>Technical skills</h2>
           <Toolkit />
         </div>
       </section>
-      <footer id="contact">
-        <h2>Let&apos;s build something useful.</h2>
+      <footer id="contact" tabIndex={-1}>
+        <h2>Contact</h2>
         <p>
-          Open to conversations about AI/ML internships and engineering
-          projects.
+          I’m looking for an AI/ML internship. Get in touch to discuss a role or
+          project.
         </p>
         <div className="actions">
           <Email />

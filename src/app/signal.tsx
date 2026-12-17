@@ -1,4 +1,4 @@
-﻿import Field from "./field";
+﻿import SignalMotion from "./signal-motion";
 import Image from "next/image";
 export default function Signal() {
   return (
@@ -14,9 +14,9 @@ export default function Signal() {
           preload
           style={{ width: "100%", height: "auto", display: "block" }}
         />
-        <Field />
+        <SignalMotion />
       </div>
-      <figcaption>Signal study / illustration</figcaption>
+      <figcaption>Signal study · illustration</figcaption>
     </figure>
   );
 }

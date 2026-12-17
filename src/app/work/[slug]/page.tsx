@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "../../navigation";
 import { notFound } from "next/navigation";
 import { projects } from "../../../content";
 import Diagram from "../../diagram";
@@ -22,7 +22,12 @@ export default async function Study(props: Props) {
       <Link href="/#work">← Selected work</Link>
       <h1>{p.title}</h1>
       <p>{p.summary}</p>
-      <small>{[p.stack, p.extra].filter(Boolean).join(" / ")}</small>
+      <small>
+        {[p.stack, p.extra]
+          .filter(Boolean)
+          .join(" · ")
+          .replaceAll(" / ", " · ")}
+      </small>
       {p.demo && (
         <div className="actions">
           <a href={p.demo}>Live demo ↗</a>

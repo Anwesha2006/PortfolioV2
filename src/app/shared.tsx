@@ -1,5 +1,5 @@
 import { achievements, skills, profile } from "../content";
-export function Ledger() {
+export function Ledger({ compact = false }: { compact?: boolean }) {
   return (
     <section id="recognition">
       <h2>Recognition</h2>
@@ -8,7 +8,7 @@ export function Ledger() {
           <small>{year}</small>
           <strong>{event}</strong>
           <span>{result}</span>
-          <div>{context}</div>
+          {!compact && <div>{context}</div>}
         </div>
       ))}
     </section>

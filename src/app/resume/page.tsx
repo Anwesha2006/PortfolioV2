@@ -16,7 +16,7 @@ export default function Resume() {
       {projects.map((p) => (
         <div key={p.slug}>
           <h3>{p.title}</h3>
-          <small>{p.stack}</small>
+          <small>{p.stack.replaceAll(" / ", " · ")}</small>
           <p>
             {p.summary} {p.facts.join(" ")}
           </p>

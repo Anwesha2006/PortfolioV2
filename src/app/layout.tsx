@@ -1,5 +1,4 @@
-﻿import PointerGlow from "./pointer-glow";
-import Link from "next/link";
+import Link, { ScrollManager } from "./navigation";
 import "@fontsource-variable/space-grotesk/index.css";
 import "./globals.css";
 export const metadata = {
@@ -7,7 +6,7 @@ export const metadata = {
     ? new URL(process.env.SITE_URL)
     : undefined,
   title: {
-    default: "LATENT / Anwesha Baidya",
+    default: "Anwesha Baidya · AI Engineering",
     template: "%s / Anwesha Baidya",
   },
   description:
@@ -21,9 +20,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           Skip to content
         </a>
         <header>
-          <Link href="/">
-            ANWESHA <span>/</span> BAIDYA
-          </Link>
+          <Link href="/">Anwesha Baidya</Link>
           <nav>
             <Link href="/#work">Work</Link>
             <Link href="/#about">About</Link>
@@ -34,7 +31,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </Link>
         </header>
         <main id="main">{children}</main>
-        <PointerGlow />
+        <ScrollManager />
       </body>
     </html>
   );

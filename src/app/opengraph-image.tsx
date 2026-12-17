@@ -18,10 +18,12 @@ export default function Image() {
       }}
     >
       <div style={{ fontSize: 32, letterSpacing: 2, marginBottom: 54 }}>
-        LATENT / ANWESHA BAIDYA
+        Kolkata · Computer Science
       </div>
-      Building intelligence.
-      <div style={{ color: "#b8a9fa" }}>Engineering trust.</div>
+      Anwesha Baidya
+      <div style={{ color: "#b8a9fa", fontSize: 54, letterSpacing: -2 }}>
+        Applied AI & LLM security
+      </div>
     </div>,
     size,
   );

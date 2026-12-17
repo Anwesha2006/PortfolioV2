@@ -16,14 +16,13 @@ Color, typography and spacing tokens live in :root in src/app/globals.css. Signa
 
 After owner authorization, use Vercel's Next.js preset at the workspace root with npm ci and npm run build. Set SITE_URL to the approved HTTPS origin before building for social metadata. A local build otherwise warns about localhost. Add canonical URLs, sitemap and production indexing rules once the domain is confirmed. No runtime secrets required.
 
-## Local audit
+## Visual review
 
-Headless Edge with Playwright, reduced motion, 320/360/390/768/1024/1440/1920 CSS pixels. All five pages returned 200 and the missing route returned 404. No page overflow flagged. Axe found no violations at 1920 on all routes and at 320 on home. No-JS main text was readable. Tested skip link focus, homepage tab sequence, work anchor, simulated clipboard states and A4 print export. Screenshots in qa-output are 390.png, 390full.png, 1440.png, 1440full.png and proxy.png. The local resume.pdf test export is private. Initial homepage encoded body sizes were 197499 bytes total including 144156 script bytes in the final Playwright load.
+Open qa-output/comparison.html locally to compare the original and production captures at 1440, 1280, 768 and 390 pixels. Draft and pass1/pass2 images document intermediate decisions. These captures predate the restoration of the alternating work rows. The homepage and case studies now share animated conceptual diagrams with replay controls. The two original demo captures remain available as assets.
 
-GitHub and both demo destinations returned 200. LinkedIn returned 999. Demo functionality, manual assistive technology, browser zoom, native clipboard permissions and field vitals remain unverified.
+Run node scripts/signal.mjs to regenerate the static signal study. Use node scripts/work-motion.mjs to check case study playback, and node scripts/scroll.mjs to check navigation. Both use BASE. Run node scripts/hero-motion.mjs to check the staggered entrance, canvas motion, keyboard controls and static reduced-motion fallback. The signal pauses outside the viewport and in hidden tabs. Previous Lighthouse reports predate this redesign.
 
-Lighthouse 12.8.2 mobile on local Edge scored 89 performance and 100 accessibility after moving the seeded illustration to public/signal.svg. Lab LCP 2.53 s, CLS 0, TBT 356 ms, total transfer 214726 bytes. Performance and LCP narrowly missed targets. See qa-output/final.json. Run node scripts/signal.mjs to regenerate contours and samples from the static registration grid. Lint, strict typecheck and production build passed.
+## Navigation
 
-## Hero motion
+PortfolioLink uses Next.js links with automatic destination scrolling disabled. ScrollManager moves to the requested section or page top on explicit navigation. Wheel and touch remain native. Reduced motion skips interpolation. Run node scripts/scroll.mjs against BASE to verify mobile and desktop destinations.
 
-The animated field in src/app/field.tsx renders the curves and particles on a 2D canvas. It pauses offscreen and in hidden tabs. Use the keyboard-accessible Pause signal control to freeze the wave. Reduced motion and no-JS visitors see public/signal.svg. Headline lines, description, actions and metadata enter in sequence with CSS. Run node scripts/motion.mjs against the same BASE as the browser audit to check both motion preferences and keyboard pause/resume at 390 and 1440 pixels. The Lighthouse measurements above predate the animated hero.
